@@ -1,0 +1,14 @@
+<h1>Calculation result</h1>
+
+<p>
+  <% if @result.is_a?(String) %>
+    <strong><%= @result %></strong>
+  <% else %>
+    <strong>Result:</strong> <%= @result %>
+  <% end %>
+</p>
+
+<p>
+  <%= link_to 'New calculation', new_calculator_path %> |
+  <%= link_to 'Back to index', calculators_path %>
+</p>

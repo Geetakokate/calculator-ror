@@ -1,0 +1,32 @@
+<h1>New calculation</h1>
+
+<p>Enter numbers separated by commas or new lines. Example:
+<pre>1, 2, 3
+4
+5</pre>
+The operation buttons will apply to the provided list (left-to-right for subtract/divide).</p>
+
+<%= form_with url: calculate_calculators_path, method: :post, local: true do %>
+  <div>
+    <%= label_tag :numbers, 'Numbers (comma or newline separated)' %><br>
+    <%= text_area_tag :numbers, params[:numbers], rows: 6, cols: 40, placeholder: "e.g. 1,2,3 or 1\n2\n3", required: true %>
+    <%= @result %>
+    <%= flash.now[:result] %>
+    <% if defined?( @result ) && @result.present? %>
+      <p style="margin-top:1rem;"><strong>Result: </strong><%= @result %></p>
+    <% elsif flash.now[:result] %>
+      <p style="margin-top:1rem;"><strong>Result: </strong><%= flash.now[:result] %></p>
+    <% end %>
+  </div>
+
+  <div class="operations" style="margin-top:1rem;">
+    <%= submit_tag 'Add', name: 'op', value: 'add', class: 'button' %>
+    <%= submit_tag 'Subtract', name: 'op', value: 'subtract', class: 'button' %>
+    <%= submit_tag 'Multiply', name: 'op', value: 'multiply', class: 'button' %>
+    <%= submit_tag 'Divide', name: 'op', value: 'divide', class: 'button' %>
+  </div>
+<% end %>
+
+<p>
+  <%= link_to 'Back to index', calculators_path %>
+</p>
