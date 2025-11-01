@@ -1,24 +1,15 @@
 class CalculatorsController < ApplicationController
   # Simple calculator controller supporting add, subtract, multiply, divide.
-  # Actions: index, new, create, show, calculate (POST -> returns HTML or JSON)
+  # Actions: index, calculate (POST -> returns HTML or JSON)
 
   def index
-    # Could list previous calculations - placeholder
-  end
-
-  def new
-    # form for entering operands and operation
-    @result = nil
+    # GET endpoint to show the calculator form
   end
 
   def calculate
     # POST endpoint used by forms or API clients
-    @result = calculate_from_params(params)
-    respond_to do |format|
-      # render the form page with the result so the user sees it on the same page
-      format.html { render :new }
-      format.json { render json: { result: @result } }
-    end
+    @result = calculate_from_params(params).to_i
+    render :index
   end
 
   private
@@ -34,6 +25,9 @@ class CalculatorsController < ApplicationController
       nums = p[:numbers].to_s.split(/[,\n]+/).map(&:strip).reject(&:empty?)
       floats = nums.map { |s| Float(s) rescue nil }.compact
       return 'Error: no valid numbers provided' if floats.empty?
+
+      negatives = floats.select { |n| n < 0 }
+      return "Negatives not allowed: #{negatives.join(', ')}" if negatives.any?
 
       case op
       when 'add', '+'

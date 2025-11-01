@@ -10,10 +10,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
-  resources :calculators, only: [:index, :new, :create, :show] do
-    collection do
-      post :calculate
-    end
-  end
+  root "calculators#index"
+  get  'calculators', to: 'calculators#index'
+  post 'calculators', to: 'calculators#calculate'
 end
